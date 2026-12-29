@@ -1,0 +1,20 @@
+# Netlify 部署配置（仅托管前端 H5 静态文件）
+# 后端 Express / FastAPI / MySQL 不能部署在 Netlify，
+# 必须先部署到云服务器或 Render 等平台，再把地址填入环境变量。
+
+[build]
+  base = "frontend"
+  command = "npm run build:h5"
+  publish = "dist/build/h5"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # 构建时注入，值请在 Netlify 站点设置 Environment variables 中配置：
+  # VITE_API_BASE = https://你的后端域名/api
+  # VITE_AI_BASE  = https://你的AI服务域名
+
+# uni-app H5 默认 hash 路由，此重定向用于避免直接访问子路径时 404
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

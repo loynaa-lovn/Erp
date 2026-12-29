@@ -1,0 +1,29 @@
+# ===== 环境变量与密钥（绝不提交） =====
+**/.env
+
+# ===== Node 依赖 =====
+node_modules/
+**/node_modules/
+
+# ===== 构建产物 =====
+dist/
+**/dist/
+
+# ===== Python =====
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# ===== 日志 =====
+*.log
+database/mysql-setup.log
+
+# ===== IDE / 系统 =====
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ===== Office 临时文件 =====
+~$*
